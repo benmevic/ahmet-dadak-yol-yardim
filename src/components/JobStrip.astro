@@ -35,6 +35,7 @@ const laps = [false, true];
                   sizes="(min-width: 768px) 320px, 70vw"
                   loading="lazy"
                   draggable="false"
+                  style={job.focus ? `object-position: ${job.focus}` : undefined}
                   alt={clone ? '' : job.alt}
                 />
               </li>

@@ -173,7 +173,7 @@ export const services: Service[] = [
         a: 'Evet, aracı çekicimize alıp istediğiniz yere bırakırız.',
       },
     ],
-    jobId: 'sedan-sokak',
+    jobId: 'doblo-akaryakit',
   },
   {
     slug: 'alkollu-surucu-arac-tasima',
@@ -202,6 +202,6 @@ export const services: Service[] = [
         a: 'Evet. 7/24 çalışıyoruz, gece yarısından sonra da arayabilirsiniz.',
       },
     ],
-    jobId: 'dolmus-cadde',
+    jobId: 'gece-kopru',
   },
 ];

@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { jobs } from '../../src/data/jobs';
 
 describe('jobs', () => {
-  it('has the eight real jobs', () => {
-    expect(jobs.length).toBe(8);
+  it('has the fourteen real jobs', () => {
+    expect(jobs.length).toBe(14);
   });
 
   it('every job has a vehicle, place and alt text', () => {

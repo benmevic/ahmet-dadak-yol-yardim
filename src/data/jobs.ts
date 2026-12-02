@@ -7,6 +7,12 @@ import sedanSokak from '../assets/jobs/sedan-sokak.jpg';
 import sedanApartman from '../assets/jobs/sedan-apartman.jpg';
 import caddyViraj from '../assets/jobs/caddy-viraj.jpg';
 import parkBornova from '../assets/jobs/park-bornova.jpg';
+import kamyonetArka from '../assets/jobs/kamyonet-sanayi-arka.jpg';
+import kamyonetOn from '../assets/jobs/kamyonet-sanayi-on.jpg';
+import motosikletAksam from '../assets/jobs/motosiklet-aksam.jpg';
+import dobloAkaryakit from '../assets/jobs/doblo-akaryakit.jpg';
+import geceKopru from '../assets/jobs/gece-kopru.jpg';
+import motosikletEgik from '../assets/jobs/motosiklet-egik.jpg';
 
 export interface Job {
   id: string;
@@ -14,9 +20,56 @@ export interface Job {
   vehicle: string;
   place: string;
   alt: string;
+  /** CSS object-position for 4:3 crops of tall photos; centre when absent. */
+  focus?: string;
 }
 
 export const jobs: Job[] = [
+  {
+    id: 'kamyonet-sanayi-arka',
+    image: kamyonetArka,
+    vehicle: 'Kapalı kasa kamyonet',
+    place: 'Oto sanayi',
+    alt: 'Oto sanayide arızalı kapalı kasa kamyonet, Dadak Yol Yardım çekicisinin kasasında.',
+  },
+  {
+    id: 'motosiklet-aksam',
+    image: motosikletAksam,
+    vehicle: 'Motosiklet',
+    place: 'Akşam, site önü',
+    alt: 'Akşam saatinde motosiklet, Dadak Yol Yardım kasalı çekicisine bağlanmış.',
+    focus: 'center 62%',
+  },
+  {
+    id: 'doblo-akaryakit',
+    image: dobloAkaryakit,
+    vehicle: 'Fiat Doblo',
+    place: 'Akaryakıt istasyonu, gece',
+    alt: 'Gece akaryakıt istasyonunda Fiat Doblo, Dadak Yol Yardım çekicisinin kasasında.',
+    focus: 'center 72%',
+  },
+  {
+    id: 'kamyonet-sanayi-on',
+    image: kamyonetOn,
+    vehicle: 'Kamyonet',
+    place: 'Oto sanayi',
+    alt: 'Kamyonet çekiciye yüklenmiş; Dadak Yol Yardım çekicisi önden, oto sanayide.',
+  },
+  {
+    id: 'gece-kopru',
+    image: geceKopru,
+    vehicle: 'Otomobil',
+    place: 'Gece',
+    alt: 'Gece, kasasında araçla Dadak Yol Yardım çekicisi; arkada ışıklı köprü.',
+    focus: 'center 60%',
+  },
+  {
+    id: 'motosiklet-egik',
+    image: motosikletEgik,
+    vehicle: 'Motosiklet',
+    place: 'Akşam, cadde',
+    alt: 'Kasasında motosiklet taşıyan Dadak Yol Yardım çekicisi, akşam ışıklarında.',
+  },
   {
     id: 'maserati',
     image: maserati,
