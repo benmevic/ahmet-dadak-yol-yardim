@@ -3,6 +3,7 @@ import { business } from '../data/business';
 import PlateCall from './PlateCall.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 import InstagramButton from './InstagramButton.astro';
+import MapPin from './icons/MapPin.astro';
 ---
 <section id="iletisim" class="contact" aria-labelledby="contact-title">
   <div class="wrap contact-inner">
@@ -14,16 +15,14 @@ import InstagramButton from './InstagramButton.astro';
         <InstagramButton block />
       </div>
     </div>
-    <ul class="contact-addresses">
-      {
-        business.addresses.map((a) => (
-          <li>
-            <b>{a.district}</b>
-            <address>{a.postalLine}</address>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="contact-location">
+      <h3>Konumumuz</h3>
+      <p>Tek noktadan İzmir'in her ilçesine çıkıyoruz.</p>
+      <a class="map-button" href={business.location.mapUrl} target="_blank" rel="noopener">
+        <MapPin size={20} />
+        <span>Google Haritalar'da aç</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -51,27 +50,46 @@ import InstagramButton from './InstagramButton.astro';
     display: flex;
   }
 
-  .contact-addresses {
-    display: grid;
-    gap: 14px;
+  .contact-location h3 {
     margin: 0;
-    padding: 0;
-    list-style: none;
-    align-content: start;
-  }
-
-  .contact-addresses b {
-    display: block;
-    font: 700 1.125rem/1.2 var(--font-display);
+    font: 700 1.25rem/1.1 var(--font-display);
     letter-spacing: 0.02em;
     text-transform: uppercase;
   }
 
-  address {
-    margin-top: 2px;
+  .contact-location p {
+    margin: 8px 0 0;
     color: var(--muted);
-    font-style: normal;
-    line-height: 1.4;
+    line-height: 1.45;
+  }
+
+  .map-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    margin-top: 14px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color var(--duration-quick) var(--ease-smooth-out),
+      transform var(--duration-quick) var(--ease-smooth-out);
+  }
+
+  .map-button :global(svg) {
+    color: var(--gold-light);
+  }
+
+  @media (hover: hover) {
+    .map-button:hover {
+      border-color: var(--red);
+      transform: translateY(-1px);
+    }
   }
 
   @media (min-width: 768px) {
@@ -84,7 +102,7 @@ import InstagramButton from './InstagramButton.astro';
       gap: 48px;
     }
 
-    .contact-addresses {
+    .contact-location {
       padding-top: 6px;
     }
   }

@@ -15,27 +15,16 @@ const laps = [false, true];
 <section class="jobs" aria-labelledby="jobs-title" data-jobs>
   <div class="jobs-head wrap">
     <h2 id="jobs-title" class="section-title">{heading}</h2>
-    <div class="jobs-tools">
-      <a class="jobs-insta" href={business.instagramUrl} target="_blank" rel="noopener">
-        <span class="jobs-insta-icon"><Instagram size={18} /></span>
-        <span>Tümü Instagram'da: <b>@{business.instagramHandle}</b></span>
-      </a>
-      <button class="jobs-pause" type="button" aria-pressed="false" data-jobs-pause>
-        <span class="jobs-pause-icon" aria-hidden="true"></span>
-        <span class="jobs-pause-label">Durdur</span>
-      </button>
-    </div>
+    <a class="jobs-insta" href={business.instagramUrl} target="_blank" rel="noopener">
+      <span class="jobs-insta-icon"><Instagram size={18} /></span>
+      <span>Tümü Instagram'da: <b>@{business.instagramHandle}</b></span>
+    </a>
   </div>
   <div class="jobs-viewport" tabindex="0" role="region" aria-label="Son taşıdıklarımız, yana kaydırın">
     <div class="jobs-loop">
       {
         laps.map((clone) => (
-          <ul
-            class="jobs-row"
-            {...(clone
-              ? { 'aria-hidden': 'true', 'data-clone': '' }
-              : {})}
-          >
+          <ul class="jobs-row" {...(clone ? { 'aria-hidden': 'true', 'data-clone': '' } : {})}>
             {jobs.map((job) => (
               <li class="job">
                 <Picture
@@ -45,12 +34,9 @@ const laps = [false, true];
                   widths={[320, 480, 640]}
                   sizes="(min-width: 768px) 320px, 70vw"
                   loading="lazy"
+                  draggable="false"
                   alt={clone ? '' : job.alt}
                 />
-                <p>
-                  <b>{job.vehicle}</b>
-                  <span>{job.place}</span>
-                </p>
               </li>
             ))}
           </ul>
@@ -60,14 +46,48 @@ const laps = [false, true];
   </div>
 </section>
 <script is:inline>
+  // The strip always drifts left. Drag it with a mouse or a finger (or use
+  // the arrow keys) and it follows; let go and it drifts on from there.
+  // Without JavaScript, or with reduced motion, it is a strip scrolled by hand.
   (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     document.querySelectorAll('[data-jobs]').forEach((s) => {
-      const b = s.querySelector('[data-jobs-pause]');
-      if (!b) return;
-      b.addEventListener('click', () => {
-        const p = s.classList.toggle('is-paused');
-        b.setAttribute('aria-pressed', String(p));
-        b.querySelector('.jobs-pause-label').textContent = p ? 'Oynat' : 'Durdur';
+      const vp = s.querySelector('.jobs-viewport');
+      const loop = s.querySelector('.jobs-loop');
+      const lap = loop && loop.firstElementChild;
+      if (!vp || !lap) return;
+      vp.classList.add('is-live');
+      let x = 0, w = 0, last = 0, drag = null;
+      const measure = () => { w = lap.getBoundingClientRect().width; };
+      measure();
+      addEventListener('resize', measure);
+      const frame = (t) => {
+        const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+        last = t;
+        if (!drag) x -= 40 * dt;
+        if (w) { x %= w; if (x > 0) x -= w; }
+        loop.style.transform = `translate3d(${x}px,0,0)`;
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+      vp.addEventListener('pointerdown', (e) => {
+        drag = { id: e.pointerId, sx: e.clientX, x0: x };
+        vp.setPointerCapture(e.pointerId);
+        vp.classList.add('is-dragging');
+      });
+      vp.addEventListener('pointermove', (e) => {
+        if (drag && e.pointerId === drag.id) x = drag.x0 + e.clientX - drag.sx;
+      });
+      const end = (e) => {
+        if (drag && e.pointerId === drag.id) { drag = null; vp.classList.remove('is-dragging'); }
+      };
+      vp.addEventListener('pointerup', end);
+      vp.addEventListener('pointercancel', end);
+      vp.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') x += 240;
+        else if (e.key === 'ArrowRight') x -= 240;
+        else return;
+        e.preventDefault();
       });
     });
   })();
@@ -84,13 +104,6 @@ const laps = [false, true];
     align-items: flex-end;
     justify-content: space-between;
     gap: 10px 20px;
-  }
-
-  .jobs-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
   }
 
   .jobs-insta {
@@ -122,44 +135,46 @@ const laps = [false, true];
     text-underline-offset: 4px;
   }
 
-  .jobs-pause {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--panel);
-    color: var(--ink);
-    font: 600 0.875rem/1 var(--font-body);
-    cursor: pointer;
-  }
-
-  .jobs-pause-icon {
-    width: 10px;
-    height: 12px;
-    border-inline: 3px solid currentColor;
-    box-sizing: border-box;
-  }
-
-  .jobs.is-paused .jobs-pause-icon {
-    border: none;
-    border-left: 10px solid currentColor;
-    border-block: 6px solid transparent;
-  }
-
+  /* Without the script: a strip you scroll by hand. */
   .jobs-viewport {
     margin-top: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .jobs-viewport:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -3px;
+  }
+
+  .jobs-row[data-clone] {
+    display: none;
+  }
+
+  /* With the script: an endless, draggable loop. */
+  .jobs-viewport.is-live {
     overflow: hidden;
-    /* Photos fade in and out at the screen edges. */
+    scroll-snap-type: none;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .jobs-viewport.is-live.is-dragging {
+    cursor: grabbing;
+  }
+
+  .jobs-viewport.is-live .jobs-row[data-clone] {
+    display: flex;
   }
 
   .jobs-loop {
     display: flex;
     width: max-content;
+    will-change: transform;
   }
 
   .jobs-row {
@@ -170,13 +185,13 @@ const laps = [false, true];
     list-style: none;
   }
 
-  .jobs-viewport:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: -3px;
+  .jobs-viewport:not(.is-live) .jobs-row {
+    padding-left: 16px;
   }
 
   .job {
     flex: 0 0 clamp(220px, 68vw, 320px);
+    scroll-snap-align: start;
   }
 
   .job :global(picture) {
@@ -193,21 +208,9 @@ const laps = [false, true];
     aspect-ratio: 4 / 3;
     object-fit: cover;
     background: var(--line);
+    pointer-events: none;
+    -webkit-user-drag: none;
     transition: scale var(--duration-very-slow) var(--ease-smooth-out);
-  }
-
-  .job p {
-    margin: 10px 0 0;
-    color: var(--muted);
-    font-size: 0.8125rem;
-    line-height: 1.35;
-  }
-
-  .job b {
-    display: block;
-    color: var(--ink);
-    font-size: 0.9375rem;
-    font-weight: 600;
   }
 
   @media (hover: hover) {
@@ -216,48 +219,7 @@ const laps = [false, true];
     }
   }
 
-  /* The loop: two identical lists slide left by one list's width, forever.
-     It rests while the pointer or keyboard is on it, and on "Durdur". */
-  @media (prefers-reduced-motion: no-preference) {
-    .jobs-loop {
-      animation: jobs-loop 60s linear infinite;
-    }
-
-    .jobs-viewport:hover .jobs-loop,
-    .jobs-viewport:focus-within .jobs-loop,
-    .jobs.is-paused .jobs-loop {
-      animation-play-state: paused;
-    }
-  }
-
-  @keyframes jobs-loop {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* Without motion: one list, scrolled by hand. */
   @media (prefers-reduced-motion: reduce) {
-    .jobs-viewport {
-      overflow-x: auto;
-      scroll-snap-type: x proximity;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    .jobs-row[data-clone],
-    .jobs-pause {
-      display: none;
-    }
-
-    .jobs-row {
-      padding-left: 16px;
-    }
-
-    .job {
-      scroll-snap-align: start;
-    }
-
     .job :global(img) {
       transition: none;
     }

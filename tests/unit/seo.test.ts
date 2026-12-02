@@ -17,7 +17,7 @@ describe('localBusinessJsonLd', () => {
     const ld = localBusinessJsonLd(business, ['Bornova', 'Kemalpaşa'], undefined) as Ld;
     expect(ld['@type']).toBe('AutomotiveBusiness');
     expect(ld.areaServed.length).toBe(2);
-    expect(ld.address.length).toBe(2);
+    expect(ld.address['@type']).toBe('PostalAddress');
     expect(ld).not.toHaveProperty('url');
   });
 
@@ -65,12 +65,15 @@ describe('localBusinessJsonLd', () => {
     expect(ld.sameAs).toEqual([business.instagramUrl]);
   });
 
-  it('describes each address as a PostalAddress in İzmir, TR', () => {
+  it('describes one place in İzmir, TR, with coordinates and a map link', () => {
     const ld = localBusinessJsonLd(business, ['Bornova'], undefined) as Ld;
-    expect(ld.address[0]['@type']).toBe('PostalAddress');
-    expect(ld.address[0].addressRegion).toBe('İzmir');
-    expect(ld.address[0].addressCountry).toBe('TR');
-    expect(ld.address[0].addressLocality).toBe(business.addresses[0].district);
+    expect(ld.address).toEqual({ '@type': 'PostalAddress', addressRegion: 'İzmir', addressCountry: 'TR' });
+    expect(ld.geo).toEqual({
+      '@type': 'GeoCoordinates',
+      latitude: business.location.lat,
+      longitude: business.location.lng,
+    });
+    expect(ld.hasMap).toBe(business.location.mapUrl);
   });
 
   it('maps each area to a City entry', () => {

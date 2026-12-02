@@ -25,8 +25,12 @@ describe('whatsappHref', () => {
 });
 
 describe('business data', () => {
-  it('lists two addresses', () => {
-    expect(business.addresses).toHaveLength(2);
+  it('has one map location for the whole of İzmir', () => {
+    expect(business.location.lat).toBeCloseTo(38.4592, 3);
+    expect(business.location.lng).toBeCloseTo(27.2407, 3);
+    expect(business.location.mapUrl).toBe(
+      'https://www.google.com/maps?q=38.45918655395508,27.240657806396484&z=17&hl=tr',
+    );
   });
 
   it('uses the display phone format', () => {

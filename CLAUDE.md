@@ -24,7 +24,7 @@ Commands:
 
 Data files (`src/data/`):
 
-- `business.ts`: phone, WhatsApp, Instagram, addresses.
+- `business.ts`: phone, WhatsApp, Instagram, the single map location (no street addresses).
 - `services.ts`: the six services.
 - `ilceler.ts`: districts, each with `status` 'live' or 'draft'. Only live districts get pages and sitemap entries.
 - `jobs.ts`: photos of completed jobs; `home-faq.ts`: home page FAQ.

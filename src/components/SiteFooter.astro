@@ -52,16 +52,12 @@ const links = [
     </div>
 
     <div class="footer-col">
-      <h2>Adres</h2>
+      <h2>Konum</h2>
       <ul>
-        {
-          business.addresses.map((a) => (
-            <li class="footer-address">
-              <MapPin size={18} />
-              <address>{a.postalLine}</address>
-            </li>
-          ))
-        }
+        <li class="footer-address">
+          <MapPin size={18} />
+          <a href={business.location.mapUrl} target="_blank" rel="noopener">Google Haritalar'da aç</a>
+        </li>
       </ul>
     </div>
 

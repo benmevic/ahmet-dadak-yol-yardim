@@ -32,7 +32,7 @@ Contact is by phone call or WhatsApp (including sharing a live location). Visito
 - Service area: İzmir geneli for now; may change at the owner's request, so the district list must be data-driven.
 - Phone and WhatsApp: 0540 123 0335 (tel:+905401230335). Instagram: @dadakyolyardim.
 - The business previously ran as Dadak Nakliyat (moving). Moving services are dropped and must not appear.
-- Addresses (owner approved publishing; may be removed on request): Çambel Mah. 2005 Sk. No:4, Kemalpaşa / İzmir and Mevlana Mah. 1713 Sk. No:3, Bornova / İzmir.
+- Location (owner's decision, 2026-12-02): one location for the whole of İzmir, no district branches and no street address on the site: https://www.google.com/maps?q=38.45918655395508,27.240657806396484&z=17&hl=tr (38.45918655395508, 27.240657806396484). The earlier Bornova and Kemalpaşa addresses are withdrawn.
 - Domain: not bought yet.
 - Vehicles carried: cars, light commercial vehicles, dolmuş/minibüs and motorcycles (motorcycles confirmed by the user, 2026-11-23).
 - Price wording: the user asked for "uygun fiyat" wording (2026-11-23). Amounts are not published and no "en ucuz" claim is made.

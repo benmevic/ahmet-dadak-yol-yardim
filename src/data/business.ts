@@ -1,10 +1,9 @@
-export type District = 'Kemalpaşa' | 'Bornova';
-
-export interface Address {
-  district: District;
-  street: string;
-  city: 'İzmir';
-  postalLine: string;
+// One location for the whole of İzmir (owner's decision, 2026-12-02): the
+// business is not split into district branches. Change it here only.
+export interface MapLocation {
+  lat: number;
+  lng: number;
+  mapUrl: string;
 }
 
 export interface Business {
@@ -13,7 +12,7 @@ export interface Business {
   phoneE164: '+905401230335';
   instagramHandle: 'dadakyolyardim';
   instagramUrl: string;
-  addresses: Address[];
+  location: MapLocation;
   hours: '7/24';
 }
 
@@ -23,19 +22,10 @@ export const business: Business = {
   phoneE164: '+905401230335',
   instagramHandle: 'dadakyolyardim',
   instagramUrl: 'https://www.instagram.com/dadakyolyardim/',
-  addresses: [
-    {
-      district: 'Kemalpaşa',
-      street: 'Çambel Mah. 2005 Sk. No:4',
-      city: 'İzmir',
-      postalLine: 'Çambel Mah. 2005 Sk. No:4, Kemalpaşa / İzmir',
-    },
-    {
-      district: 'Bornova',
-      street: 'Mevlana Mah. 1713 Sk. No:3',
-      city: 'İzmir',
-      postalLine: 'Mevlana Mah. 1713 Sk. No:3, Bornova / İzmir',
-    },
-  ],
+  location: {
+    lat: 38.45918655395508,
+    lng: 27.240657806396484,
+    mapUrl: 'https://www.google.com/maps?q=38.45918655395508,27.240657806396484&z=17&hl=tr',
+  },
   hours: '7/24',
 };

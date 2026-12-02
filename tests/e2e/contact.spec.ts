@@ -8,8 +8,11 @@ test('/iletisim/ carries every way to reach the business', async ({ page }) => {
   await expect(page.locator('main a[href="tel:+905401230335"]').first()).toBeVisible();
   await expect(page.locator('main a[href^="https://wa.me/905401230335"]').first()).toBeVisible();
   await expect(page.locator('main a[href="https://www.instagram.com/dadakyolyardim/"]').first()).toBeVisible();
-  await expect(page.locator('main')).toContainText('Çambel Mah. 2005 Sk. No:4, Kemalpaşa / İzmir');
-  await expect(page.locator('main')).toContainText('Mevlana Mah. 1713 Sk. No:3, Bornova / İzmir');
+  const map = 'https://www.google.com/maps?q=38.45918655395508,27.240657806396484&z=17&hl=tr';
+  await expect(page.locator(`main a[href="${map}"]`)).toHaveCount(1);
+  await expect(page.locator(`footer a[href="${map}"]`)).toHaveCount(1);
+  await expect(page.locator('body')).not.toContainText('Çambel');
+  await expect(page.locator('body')).not.toContainText('Mevlana');
 });
 
 test('Instagram button shows the handle', async ({ page }) => {

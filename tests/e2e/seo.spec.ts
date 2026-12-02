@@ -50,10 +50,11 @@ test.describe('build without SITE_URL', () => {
     await expect(page.locator('.hero-services a')).toHaveCount(6);
   });
 
-  test('district page appends the address FAQ from business data', async ({ page }) => {
+  test('district page appends the location FAQ, with no street address', async ({ page }) => {
     await page.goto('/izmir/bornova-cekici/');
-    await expect(page.locator('.faq')).toContainText('Mevlana Mah. 1713 Sk. No:3, Bornova / İzmir');
-    await expect(page.locator('.faq')).toContainText('Çambel Mah. 2005 Sk. No:4, Kemalpaşa / İzmir');
+    await expect(page.locator('.faq')).toContainText('Ahmet Dadak Yol Yardım nerede?');
+    await expect(page.locator('.faq')).toContainText('Tek bir noktadan');
+    await expect(page.locator('body')).not.toContainText('Sk. No');
   });
 
   test('map links are hidden from assistive tech', async ({ page }) => {

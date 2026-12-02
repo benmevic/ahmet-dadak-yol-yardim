@@ -38,13 +38,17 @@ export function localBusinessJsonLd(
         closes: '23:59',
       },
     ],
-    address: b.addresses.map((a) => ({
+    address: {
       '@type': 'PostalAddress',
-      streetAddress: a.street,
-      addressLocality: a.district,
       addressRegion: 'İzmir',
       addressCountry: 'TR',
-    })),
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: b.location.lat,
+      longitude: b.location.lng,
+    },
+    hasMap: b.location.mapUrl,
     areaServed: areaServed.map((name) => ({ '@type': 'City', name })),
     ...(serviceNames.length > 0
       ? {

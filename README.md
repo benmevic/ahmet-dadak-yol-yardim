@@ -1,6 +1,6 @@
 # Ahmet Dadak Yol Yardım: web sitesi
 
-Ahmet Dadak Yol Yardım için hazırlanmış statik web sitesi. Ahmet Dadak 7/24 çalışan bir çekici ve yol yardım işletmesi. Merkezi Bornova ve Kemalpaşa'da, İzmir'in tamamına hizmet veriyor.
+Ahmet Dadak Yol Yardım için hazırlanmış statik web sitesi. Ahmet Dadak 7/24 çalışan bir çekici ve yol yardım işletmesi; tek bir noktadan İzmir'in tamamına hizmet veriyor.
 
 Sitenin tek amacı şu: yolda kalmış, telaşlı, büyük ihtimalle telefondan bakan biri birkaç saniye içinde arasın ya da konumunu WhatsApp'tan göndersin. İkinci hedef de Google'da "Bornova çekici", "İzmir oto çekici" gibi aramalarda çıkmak.
 
@@ -117,7 +117,7 @@ CLAUDE.md          Yapay zekâ asistanı için proje notları
 | `/hizmetler/<hizmet>/` | 6 hizmet sayfası: arıza kurtarma, kaza oto kurtarma, akü takviyesi, lastik desteği, yakıt desteği, alkollü sürücü araç taşıma |
 | `/izmir/` | İlçe listesi |
 | `/izmir/<ilce>-cekici/` | Yayındaki her ilçe için bir sayfa. Şu an yalnızca Bornova ve Kemalpaşa |
-| `/iletisim/` | Telefon, WhatsApp, Instagram, adresler, İzmir hizmet haritası |
+| `/iletisim/` | Telefon, WhatsApp, Instagram, Google Haritalar konumu, İzmir hizmet haritası |
 | `/404` | Bulunamadı sayfası. Arama butonu bunda da var, Google'a kapalı |
 
 ## İçerik nasıl değiştirilir
@@ -126,7 +126,7 @@ Sitedeki metin ve bilgilerin hemen hepsi `src/data/` klasöründe. Çoğu deği�
 
 | Dosya | İçinde ne var |
 |---|---|
-| `business.ts` | İşletme adı, telefon, WhatsApp, Instagram, adresler, çalışma saatleri. **Telefon ya da adres değişirse yalnızca burayı düzeltin**; site, JSON-LD ve ilçe sayfaları buradan okur |
+| `business.ts` | İşletme adı, telefon, WhatsApp, Instagram, tek harita konumu (koordinat ve Google Haritalar bağlantısı), çalışma saatleri. Sitede sokak adresi yok; tüm İzmir'e tek noktadan hizmet veriliyor. **Telefon ya da konum değişirse yalnızca burayı düzeltin**; site, JSON-LD ve ilçe sayfaları buradan okur |
 | `services.ts` | 6 hizmetin başlığı, açıklaması, metni, "ne zaman arayın" listesi, SSS'si ve fotoğrafı |
 | `ilceler.ts` | 30 ilçenin metni, ana yolları, bilinen yerleri, komşuları ve SSS'si. Her ilçenin bir `status` alanı var: `'live'` ya da `'draft'` |
 | `jobs.ts` | İş fotoğrafları ve altlarındaki yazılar |
@@ -186,7 +186,7 @@ Görünürlük için en önemli işler bunlar. Site kodunun ötesindeler, ama ya
 
 1. **Google İşletme Profili.** "Çekici" aramasında en üstte çıkan harita kutusu buradan gelir; bu iş için sıralamada en etkili şey budur.
    - Profilin olup olmadığını, varsa hangi adla açıldığını müşteriye sorun. Yoksa açılmasını sağlayın.
-   - İşletme adı, telefon ve adresler sitedekiyle **harfi harfine aynı** olmalı: "Ahmet Dadak Yol Yardım", 0540 123 0335 ve iki adres.
+   - İşletme adı, telefon ve konum sitedekiyle **aynı** olmalı: "Ahmet Dadak Yol Yardım", 0540 123 0335 ve `business.ts`'teki harita konumu. Tek konum var; ilçe ilçe şube açılmayacak.
    - Profilin bağlantısını JSON-LD'ye ekleyin: `src/lib/seo.ts` içinde `sameAs: [b.instagramUrl]` satırına profil adresini ekleyin. En doğrusu adresi `business.ts`'te bir alana koyup oradan okumak.
    - Müşteri, gerçek müşterilerinden profile yorum istesin. Yorumlar sıralamayı yükseltir.
 2. **Google Search Console.** Alan adını doğrulayın ve `sitemap-index.xml` dosyasını gönderin.
