@@ -26,6 +26,9 @@ export function localBusinessJsonLd(
     '@type': 'AutomotiveBusiness',
     ...(siteUrl ? { '@id': businessId(siteUrl) } : {}),
     name: b.name,
+    alternateName: ['Dadak Yol Yardım', 'Ahmet Dadak Çekici', 'Dadak Çekici'],
+    description:
+      "İzmir'in her ilçesinde 7/24 oto çekici, oto kurtarma ve yol yardım: arıza ve kaza kurtarma, akü takviyesi, lastik ve yakıt desteği, alkollü sürücünün aracını eve taşıma.",
     telephone: b.phoneE164,
     sameAs: [b.instagramUrl],
     ...(siteUrl ? { url: siteUrl.toString() } : {}),

@@ -23,7 +23,7 @@ export const services: Service[] = [
     body: [
       "Motor durduğunda, araç marş basmadığında ya da bir uyarı lambası sizi yolda bıraktığında yapılacak şey basit: arayın. Konumunuzu söyleyin ya da WhatsApp'tan gönderin, çekicimiz size gelsin.",
       'Aracınızı kendi çekicimizin kasasına alır, güvenle taşırız. Nereye gitmesini istediğiniz size kalmış: evinize, tanıdığınız bir servise ya da başka bir adrese.',
-      "İzmir'in her ilçesine oto çekicimizle geliyoruz, gece gündüz, hafta sonu dahil.",
+      "İzmir'in her ilçesine oto çekicimizle geliyoruz, gece gündüz, hafta sonu dahil. Oto kurtarıcı ya da araç çekici çağırmanız gerektiğinde tek numara: 0540 123 0335.",
     ],
     whenToCall: [
       'Araç marş basmıyor ya da çalışırken durdu.',

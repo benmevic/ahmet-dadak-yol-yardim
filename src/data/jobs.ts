@@ -30,14 +30,14 @@ export const jobs: Job[] = [
     image: kamyonetArka,
     vehicle: 'Kapalı kasa kamyonet',
     place: 'Oto sanayi',
-    alt: 'Oto sanayide arızalı kapalı kasa kamyonet, Dadak Yol Yardım çekicisinin kasasında.',
+    alt: 'Kamyonet çekici: oto sanayide arızalı kapalı kasa kamyonet, Dadak Yol Yardım çekicisinin kasasında.',
   },
   {
     id: 'motosiklet-aksam',
     image: motosikletAksam,
     vehicle: 'Motosiklet',
     place: 'Akşam, site önü',
-    alt: 'Akşam saatinde motosiklet, Dadak Yol Yardım kasalı çekicisine bağlanmış.',
+    alt: 'Motosiklet çekici: akşam saatinde motosiklet, Dadak Yol Yardım kasalı çekicisine bağlanmış.',
     focus: 'center 62%',
   },
   {
@@ -45,7 +45,7 @@ export const jobs: Job[] = [
     image: dobloAkaryakit,
     vehicle: 'Fiat Doblo',
     place: 'Akaryakıt istasyonu, gece',
-    alt: 'Gece akaryakıt istasyonunda Fiat Doblo, Dadak Yol Yardım çekicisinin kasasında.',
+    alt: 'Gece çekici: akaryakıt istasyonunda Fiat Doblo, Dadak Yol Yardım çekicisinin kasasında.',
     focus: 'center 72%',
   },
   {
@@ -75,7 +75,7 @@ export const jobs: Job[] = [
     image: maserati,
     vehicle: 'Maserati Ghibli',
     place: 'Otoyol, Çeşme yönü',
-    alt: 'Otoyolda Maserati Ghibli, Dadak Yol Yardım çekicisinin kasasında.',
+    alt: 'Otoyolda oto kurtarma: Maserati Ghibli, Dadak Yol Yardım çekicisinin kasasında.',
   },
   {
     id: 'dolmus-yagmur',

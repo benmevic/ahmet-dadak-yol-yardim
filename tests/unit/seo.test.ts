@@ -59,6 +59,12 @@ describe('localBusinessJsonLd', () => {
     expect(ld.openingHoursSpecification[0].closes).toBe('23:59');
   });
 
+  it('names the brand as people search for it and describes the service', () => {
+    const ld = localBusinessJsonLd(business, ['Bornova'], undefined) as Ld;
+    expect(ld.alternateName).toContain('Dadak Yol Yardım');
+    expect(ld.description).toMatch(/oto çekici/);
+  });
+
   it('uses the E.164 telephone and the instagram sameAs link', () => {
     const ld = localBusinessJsonLd(business, ['Bornova'], undefined) as Ld;
     expect(ld.telephone).toBe('+905401230335');

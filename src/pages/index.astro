@@ -63,8 +63,8 @@ const jsonLd = [
         Yolda mı kaldınız? <em class="hero-where">Bulunduğunuz yere</em>{' '}<span class="hero-go">geliyoruz.</span>
       </h1>
       <p class="hero-lede">
-        İzmir'in her ilçesinde gece gündüz çekici ve yol yardım. Arayın ya da konumunuzu
-        WhatsApp'tan gönderin; aracınızı istediğiniz yere bırakalım.
+        İzmir'in her ilçesinde gece gündüz oto çekici, oto kurtarma ve yol yardım. Arayın ya da
+        konumunuzu WhatsApp'tan gönderin; aracınızı istediğiniz yere bırakalım.
       </p>
       <div class="hero-actions">
         <PlateCall data-primary-cta />
@@ -132,6 +132,10 @@ const jsonLd = [
     <div class="wrap districts-inner">
       <h2 id="districts-title" class="section-title">İzmir'in her ilçesi</h2>
       <p>İzmir'in tüm ilçelerine 7/24 geliyoruz.</p>
+      <p class="districts-all">
+        {ilceler.map((d) => d.name).join(', ')}: İzmir'in bu 30 ilçesinin hepsine gece gündüz oto
+        çekici, oto kurtarma ve yol yardım için geliyoruz.
+      </p>
       <ul class="districts-list">
         {
           liveIlceler().map((d) => (
@@ -406,11 +410,18 @@ const jsonLd = [
     scroll-margin-top: 72px;
   }
 
+
   .districts-inner p {
     margin: 12px 0 0;
     color: var(--muted);
     font-size: 1.0625rem;
     line-height: 1.45;
+  }
+
+  .districts-inner .districts-all {
+    max-width: 70ch;
+    font-size: 0.9375rem;
+    line-height: 1.6;
   }
 
   .districts-list {
