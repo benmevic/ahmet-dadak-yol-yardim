@@ -31,7 +31,7 @@ Data files (`src/data/`):
 
 Publishing a district: the owner checks the draft against `docs/ilce-kontrol-listesi.md`, then set its `status` to 'live' in `ilceler.ts`.
 
-The default `og:image` is generated at build time (1200x630 crop of `src/assets/jobs/park-bornova.jpg`, no logo).
+Every page's `og:image` is the share card `src/assets/og/paylasim.jpg` (logo, phone, truck photo). Edit `scripts/og/card.html`, then run `npm run og` to re-render it and commit the JPG.
 
 ## Skill workflow
 
