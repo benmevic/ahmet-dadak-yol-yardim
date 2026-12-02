@@ -115,8 +115,7 @@ CLAUDE.md          Yapay zekâ asistanı için proje notları
 | `/` | Ana sayfa |
 | `/hizmetler/` | Hizmet listesi |
 | `/hizmetler/<hizmet>/` | 6 hizmet sayfası: arıza kurtarma, kaza oto kurtarma, akü takviyesi, lastik desteği, yakıt desteği, alkollü sürücü araç taşıma |
-| `/izmir/` | İlçe listesi |
-| `/izmir/<ilce>-cekici/` | Yayındaki her ilçe için bir sayfa. Şu an yalnızca Bornova ve Kemalpaşa |
+| `/izmir/` | İzmir geneli sayfası: 30 ilçenin adı ve İzmir'de çekici soruları |
 | `/iletisim/` | Telefon, WhatsApp, Instagram, Google Haritalar konumu, İzmir hizmet haritası |
 | `/404` | Bulunamadı sayfası. Arama butonu bunda da var, Google'a kapalı |
 
@@ -133,7 +132,11 @@ Sitedeki metin ve bilgilerin hemen hepsi `src/data/` klasöründe. Çoğu deği�
 | `home-faq.ts` | Ana sayfanın sık sorulan soruları |
 | `common-faq.ts` | Ana sayfada ve bütün ilçe sayfalarında ortak olan fiyat sorusu |
 
-### Bir ilçeyi yayına almak
+### İlçe sayfaları (kapalı)
+
+Müşterinin kararıyla (2026-12-02) işletmenin tek konumu var (Bornova) ve tüm İzmir'e oradan hizmet veriyor; bu yüzden hiçbir ilçenin ayrı sayfası yok, hepsi `draft`. İlçe metinleri `ilceler.ts` içinde hazır duruyor. Müşteri ilçe sayfalarını yeniden isterse aşağıdaki adımlar geçerli.
+
+#### Bir ilçeyi yayına almak
 
 1. Müşteri, o ilçenin metnini `docs/ilce-kontrol-listesi.md` listesine göre kontrol eder.
 2. Bilgiler doğruysa `src/data/ilceler.ts` dosyasında o ilçenin `status` değerini `'live'` yapın.
@@ -199,7 +202,7 @@ Bunlar sitenin yayına çıkmasını engellemez, ama zamanla tamamlanmalı.
 
 ### Müşterinin kontrol etmesi gerekenler
 
-- [ ] **28 ilçenin metni.** Liste: `docs/ilce-kontrol-listesi.md`. Kaynakları zayıf olanlar `docs/ilce-kaynaklari.md` dosyasında "ZAYIF KAYNAK", eksik olanlar "(yol bilgisi eksik)" diye işaretli. Kemalpaşa'nın yol bilgileri de doğrulanmalı.
+- [ ] **İlçe metinleri (yalnızca ilçe sayfaları geri açılırsa).** Şu an ilçe sayfaları kapalı. Açılırsa liste: `docs/ilce-kontrol-listesi.md`; kaynakları zayıf olanlar `docs/ilce-kaynaklari.md` dosyasında "ZAYIF KAYNAK" diye işaretli.
 - [ ] **Lastik ve yakıt desteği.** Lastik yerinde mi değiştiriliyor, yakıt mı getiriliyor, yoksa araç mı çekiliyor? Metinler şu an genel yazılmış; cevaba göre `services.ts` netleşmeli.
 - [ ] **Akü takviyesi.** Yerinde takviye yapıldığı yazıyor, bu doğrulanmalı.
 - [ ] **"Son taşıdıklarımız" başlığı.** Fotoğraflar gerçekten son işlerden mi? Değilse başlık "Taşıdıklarımızdan" gibi bir şeye çevrilebilir. Başlık `JobStrip.astro` içinde.

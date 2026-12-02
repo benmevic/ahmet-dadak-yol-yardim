@@ -14,14 +14,14 @@ test('robots.txt points at the sitemap', async ({ request }) => {
   expect(text).toContain('sitemap-index.xml');
 });
 
-test('sitemap lists live districts only and every page has unique title and og:image', async ({
+test('sitemap has the İzmir page but no district pages; every page has a unique title and og:image', async ({
   request,
 }) => {
   const index = await request.get('/sitemap-index.xml');
   expect(index.ok()).toBe(true);
   const sm = await (await request.get('/sitemap-0.xml')).text();
-  expect(sm).toContain('/izmir/bornova-cekici/');
-  expect(sm).not.toContain('aliaga');
+  expect(sm).toContain('/izmir/</loc>');
+  expect(sm).not.toContain('-cekici/');
 
   const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   expect(urls.length).toBeGreaterThan(8);
@@ -42,7 +42,7 @@ test('404 is noindex with no canonical', async ({ page }) => {
   await expect(page.locator('link[rel=canonical]')).toHaveCount(0);
 });
 
-test('business entity has a stable @id and district pages reference it', async ({ page }) => {
+test('business entity has a stable @id and service pages reference it', async ({ page }) => {
   const read = async (path: string) => {
     await page.goto(path);
     return page
@@ -54,7 +54,7 @@ test('business entity has a stable @id and district pages reference it', async (
   expect(business['@id']).toBe(`${SITE}/#isletme`);
   expect(business.logo).toMatch(/^https:\/\/ornek\.com\.tr\//);
 
-  for (const path of ['/izmir/bornova-cekici/', '/hizmetler/ariza-kurtarma/']) {
+  for (const path of ['/hizmetler/ariza-kurtarma/', '/hizmetler/yakit-destegi/']) {
     const ld = await read(path);
     expect(ld.some((d) => d['@type'] === 'AutomotiveBusiness'), path).toBe(false);
     const service = ld.find((d) => d['@type'] === 'Service');

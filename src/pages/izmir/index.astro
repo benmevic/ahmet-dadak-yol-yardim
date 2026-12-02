@@ -1,20 +1,37 @@
 ---
-import { withBase } from '../../lib/url';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { jobs } from '../../data/jobs';
 import PlateCall from '../../components/PlateCall.astro';
 import WhatsAppButton from '../../components/WhatsAppButton.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
-import { liveIlceler, ilcePath } from '../../lib/ilce';
-import { breadcrumbJsonLd } from '../../lib/seo';
+import { ilceler } from '../../data/ilceler';
+import { breadcrumbJsonLd, faqJsonLd } from '../../lib/seo';
+import Faq from '../../components/Faq.astro';
+import { priceFaq } from '../../data/common-faq';
 
-const districts = liveIlceler();
 
 const headJob = jobs.find((j) => j.id === 'dolmus-cadde') ?? jobs[0];
 const headPhoto = await getImage({ src: headJob.image, width: 1600, format: 'webp' });
 
+const izmirFaq = [
+  {
+    q: "İzmir'in hangi ilçelerine çekici gönderiyorsunuz?",
+    a: "İzmir'in 30 ilçesinin hepsine: Bornova, Buca, Karşıyaka, Konak, Bayraklı, Çiğli, Karabağlar, Gaziemir, Menemen, Torbalı, Kemalpaşa, Çeşme, Urla ve diğerleri. Konumunuzu gönderin, çekicimiz yola çıksın.",
+  },
+  {
+    q: "İzmir'de gece çekici bulabilir miyim?",
+    a: 'Evet. 7/24 çalışıyoruz; gece yarısı, hafta sonu ve bayramda da 0540 123 0335 numarasından bize ulaşabilirsiniz.',
+  },
+  {
+    q: 'Otoyolda ya da çevre yolunda kaldım, gelir misiniz?',
+    a: "Evet. Önce güvenli bir yere geçin, dörtlülerinizi yakın; sonra arayın ya da WhatsApp'tan konumunuzu gönderin.",
+  },
+  priceFaq,
+];
+
 const jsonLd = [
+  faqJsonLd(izmirFaq),
   breadcrumbJsonLd(
     [
       { name: 'Ana sayfa', path: '/' },
@@ -25,29 +42,28 @@ const jsonLd = [
 ].filter((entry): entry is object => entry !== null);
 ---
 <BaseLayout
-  title="İzmir İlçeleri Çekici ve Yol Yardım 7/24 | Ahmet Dadak"
-  description="İzmir'de ilçeniz için çekici ve yol yardım sayfaları. Gece gündüz arayın ya da konumunuzu WhatsApp'tan gönderin."
+  title="İzmir Geneli Çekici, 30 İlçede 7/24 Yol Yardım | Ahmet Dadak"
+  description="İzmir'in 30 ilçesinin hepsine 7/24 oto çekici ve yol yardım. Gece gündüz arayın ya da konumunuzu WhatsApp'tan gönderin."
   path="/izmir/"
   jsonLd={jsonLd}
 >
   <header class="wrap head-panel" style={`--head-photo: url(${headPhoto.src})`}>
     <h1>İzmir ilçelerinde çekici</h1>
-    <p class="lead">İzmir'in her ilçesine geliyoruz. İlçenize özel sayfalar:</p>
+    <p class="lead">Tek noktadan İzmir'in 30 ilçesinin hepsine gece gündüz geliyoruz.</p>
     <div class="actions">
       <PlateCall data-primary-cta />
       <WhatsAppButton />
     </div>
   </header>
   <section class="wrap list-wrap">
-    <ul class="card-list">
-      {
-        districts.map((d) => (
-          <li>
-            <a href={withBase(ilcePath(d))}>{d.name} çekici</a>
-          </li>
-        ))
-      }
+    <h2 class="section-title">Hizmet verdiğimiz ilçeler</h2>
+    <ul class="names">
+      {ilceler.map((d) => <li>{d.name} çekici</li>)}
     </ul>
+    <h2 class="section-title faq-title">İzmir'de çekici: sık sorulanlar</h2>
+    <div class="faq-wrap">
+      <Faq items={izmirFaq} />
+    </div>
   </section>
   <ContactBlock />
 </BaseLayout>
@@ -55,6 +71,33 @@ const jsonLd = [
 <style>
   .list-wrap {
     padding-bottom: 44px;
+  }
+
+  .faq-title {
+    margin-top: 44px;
+  }
+
+  .faq-wrap {
+    margin-top: 18px;
+    max-width: 760px;
+  }
+
+  .names {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px 20px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .names li {
+    padding: 10px 0 10px 14px;
+    border-left: 3px solid var(--red);
+    color: var(--ink);
+    font: 700 1.125rem/1.1 var(--font-display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
 
   h1 {

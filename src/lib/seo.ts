@@ -43,6 +43,7 @@ export function localBusinessJsonLd(
     ],
     address: {
       '@type': 'PostalAddress',
+      addressLocality: b.location.district,
       addressRegion: 'İzmir',
       addressCountry: 'TR',
     },
@@ -52,7 +53,8 @@ export function localBusinessJsonLd(
       longitude: b.location.lng,
     },
     hasMap: b.location.mapUrl,
-    areaServed: areaServed.map((name) => ({ '@type': 'City', name })),
+    // The first area is the city; the rest are its districts.
+    areaServed: areaServed.map((name, i) => ({ '@type': i === 0 ? 'City' : 'AdministrativeArea', name })),
     ...(serviceNames.length > 0
       ? {
           hasOfferCatalog: {

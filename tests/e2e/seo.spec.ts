@@ -50,18 +50,14 @@ test.describe('build without SITE_URL', () => {
     await expect(page.locator('.hero-services a')).toHaveCount(6);
   });
 
-  test('district page appends the location FAQ, with no street address', async ({ page }) => {
-    await page.goto('/izmir/bornova-cekici/');
-    await expect(page.locator('.faq')).toContainText('Ahmet Dadak Yol Yardım nerede?');
-    await expect(page.locator('.faq')).toContainText('Tek bir noktadan');
+  test('contact block gives the one location, in Bornova, with no street address', async ({ page }) => {
+    await page.goto('/iletisim/');
+    await expect(page.locator('.contact-location')).toContainText('Bornova');
     await expect(page.locator('body')).not.toContainText('Sk. No');
   });
 
-  test('map links are hidden from assistive tech', async ({ page }) => {
+  test('the map links to no district pages', async ({ page }) => {
     await page.goto('/iletisim/');
-    const links = page.locator('svg[data-izmir-map] a');
-    expect(await links.count()).toBeGreaterThan(0);
-    await expect(links.first()).toHaveAttribute('aria-hidden', 'true');
-    await expect(links.first()).toHaveAttribute('tabindex', '-1');
+    await expect(page.locator('svg[data-izmir-map] a')).toHaveCount(0);
   });
 });

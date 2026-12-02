@@ -73,7 +73,12 @@ describe('localBusinessJsonLd', () => {
 
   it('describes one place in İzmir, TR, with coordinates and a map link', () => {
     const ld = localBusinessJsonLd(business, ['Bornova'], undefined) as Ld;
-    expect(ld.address).toEqual({ '@type': 'PostalAddress', addressRegion: 'İzmir', addressCountry: 'TR' });
+    expect(ld.address).toEqual({
+      '@type': 'PostalAddress',
+      addressLocality: 'Bornova',
+      addressRegion: 'İzmir',
+      addressCountry: 'TR',
+    });
     expect(ld.geo).toEqual({
       '@type': 'GeoCoordinates',
       latitude: business.location.lat,

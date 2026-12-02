@@ -151,7 +151,7 @@ export const ilceler: Ilce[] = [
   {
     name: 'Bornova',
     slug: 'bornova',
-    status: 'live',
+    status: 'draft',
     intro:
       "Bornova, İzmir'in doğusunda, Yamanlar Dağı'nın eteğinde uzanır. Ege Üniversitesi kampüsü, Forum Bornova ve şehirlerarası otobüs terminali bu ilçededir; çevre yolu ile İstanbul otoyolu da buradan geçer. İlçenin her mahallesine gideriz. Aracınız Ankara Caddesi'nde, çevre yolunda ya da Belkahve Tüneli'ne giden hatta kaldıysa konumunuzu gönderin, çekicimiz yola çıksın.",
     roads: [
@@ -398,7 +398,7 @@ export const ilceler: Ilce[] = [
   {
     name: 'Kemalpaşa',
     slug: 'kemalpasa',
-    status: 'live',
+    status: 'draft',
     intro:
       "Kemalpaşa, Nif Dağı ile Manisa tarafındaki Spil dağları arasındaki ovada yer alır. Ulucak ve Armutlu mahalleleri, organize sanayi bölgesi, otoyol bağlantısı ve Turgutlu'ya giden il yolu üzerinde arıza ya da kaza olursa arayın. Kasalı çekicimiz sizi bulunduğunuz yerden alır.",
     roads: [

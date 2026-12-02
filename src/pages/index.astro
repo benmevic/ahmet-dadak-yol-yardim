@@ -17,7 +17,6 @@ import heroTall from '../assets/jobs/cekici-on-tepe-lambasi.jpg';
 import { business } from '../data/business';
 import { services as serviceList } from '../data/services';
 import { faqJsonLd, localBusinessJsonLd } from '../lib/seo';
-import { liveIlceler, ilcePath } from '../lib/ilce';
 import { ilceler } from '../data/ilceler';
 
 // Hero photo, art-directed: phones get the tall front shot with the beacon
@@ -43,7 +42,7 @@ const logoUrl = Astro.site ? new URL(logoImage.src, Astro.site).toString() : und
 const jsonLd = [
   localBusinessJsonLd(
     business,
-    liveIlceler().map((i) => i.name),
+    ['İzmir', ...ilceler.map((d) => d.name)],
     Astro.site,
     logoUrl,
     serviceList.map((s) => s.name),
@@ -53,7 +52,7 @@ const jsonLd = [
 ---
 <BaseLayout
   title="İzmir Oto Çekici ve Yol Yardım 7/24 | Ahmet Dadak Yol Yardım"
-  description="İzmir'in her ilçesinde gece gündüz çekici ve yol yardım. 0540 123 0335'i arayın ya da konumunuzu WhatsApp'tan gönderin; aracınızı istediğiniz yere bırakalım."
+  description="Bornova'dan İzmir'in her ilçesine 7/24 oto çekici, oto kurtarma ve yol yardım. 0540 123 0335'i arayın ya da konumunuzu WhatsApp'tan gönderin."
   path="/"
   jsonLd={jsonLd}
 >
@@ -136,15 +135,6 @@ const jsonLd = [
         {ilceler.map((d) => d.name).join(', ')}: İzmir'in bu 30 ilçesinin hepsine gece gündüz oto
         çekici, oto kurtarma ve yol yardım için geliyoruz.
       </p>
-      <ul class="districts-list">
-        {
-          liveIlceler().map((d) => (
-            <li>
-              <a href={withBase(ilcePath(d))}>{d.name} çekici</a>
-            </li>
-          ))
-        }
-      </ul>
       <a class="districts-link" href={withBase('/izmir/')}>Tüm ilçeler</a>
     </div>
   </section>
@@ -424,28 +414,7 @@ const jsonLd = [
     line-height: 1.6;
   }
 
-  .districts-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
-    margin: 10px 0 0;
-    padding: 0;
-    list-style: none;
-  }
 
-  .districts-list a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--ink);
-    font: 700 1.25rem/1.15 var(--font-display);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    text-decoration: underline;
-    text-decoration-color: var(--red);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
 
   .districts-link {
     display: inline-flex;

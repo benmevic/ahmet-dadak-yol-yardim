@@ -10,7 +10,7 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: 'Hangi bölgelere geliyorsunuz?',
-    a: "İzmir'in her ilçesine geliyoruz. Çekicimiz tek noktadan İzmir geneline çıkar.",
+    a: "İzmir'in her ilçesine geliyoruz. Çekicimiz Bornova'daki noktamızdan İzmir geneline çıkar.",
   },
   {
     q: 'Gece de çalışıyor musunuz?',

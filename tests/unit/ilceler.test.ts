@@ -22,13 +22,14 @@ describe('ilceler', () => {
     for (const i of ilceler) expect(i.slug).toBe(slugifyTr(i.name));
   });
 
-  it('only Bornova and Kemalpaşa are live', () => {
-    expect(liveIlceler().map((i) => i.name).sort()).toEqual(['Bornova', 'Kemalpaşa']);
+  it('no district has its own page (owner: one location for all of İzmir)', () => {
+    expect(liveIlceler()).toEqual([]);
   });
 
-  const live = ilceler.filter((i) => i.status === 'live');
+  // The two drafts written to page standard, kept ready if pages return.
+  const live = ilceler.filter((i) => i.name === 'Bornova' || i.name === 'Kemalpaşa');
 
-  it.each(live.map((i) => [i.name, i] as const))('%s meets the live minimums', (_n, i) => {
+  it.each(live.map((i) => [i.name, i] as const))('%s still meets the page minimums', (_n, i) => {
     expect(i.intro.length).toBeGreaterThanOrEqual(250);
     expect(i.roads.length).toBeGreaterThanOrEqual(2);
     expect(i.landmarks.length).toBeGreaterThanOrEqual(2);
@@ -36,7 +37,7 @@ describe('ilceler', () => {
     expect(i.faq.length).toBeGreaterThanOrEqual(2);
   });
 
-  it('live intros are not name-swaps of each other (Jaccard < 0.5)', () => {
+  it('page-ready intros are not name-swaps of each other (Jaccard < 0.5)', () => {
     for (let a = 0; a < live.length; a++) {
       for (let b = a + 1; b < live.length; b++) {
         const sim = jaccard(

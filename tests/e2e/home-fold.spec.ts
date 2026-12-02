@@ -99,7 +99,6 @@ for (const path of [
   '/hizmetler/ariza-kurtarma/',
   '/hizmetler/',
   '/izmir/',
-  '/izmir/bornova-cekici/',
   '/iletisim/',
 ]) {
   test(`a tel link and a WhatsApp link are on screen at load: ${path}`, async ({ page }) => {

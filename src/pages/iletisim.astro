@@ -1,22 +1,20 @@
 ---
-import { withBase } from '../lib/url';
 import { getImage } from 'astro:assets';
 import logo from '../assets/logo.jpg';
 import parkBornova from '../assets/jobs/park-bornova.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import IzmirMap from '../components/IzmirMap.astro';
-import { liveIlceler, ilcePath } from '../lib/ilce';
+import { ilceler } from '../data/ilceler';
 import { business } from '../data/business';
 import { localBusinessJsonLd, breadcrumbJsonLd } from '../lib/seo';
 
-const live = liveIlceler();
 const headPhoto = await getImage({ src: parkBornova, width: 1600, format: 'webp' });
 const logoImage = await getImage({ src: logo, width: 512, height: 512, format: 'png' });
 const logoUrl = Astro.site ? new URL(logoImage.src, Astro.site).toString() : undefined;
 
 const jsonLd = [
-  localBusinessJsonLd(business, live.map((i) => i.name), Astro.site, logoUrl),
+  localBusinessJsonLd(business, ['İzmir', ...ilceler.map((d) => d.name)], Astro.site, logoUrl),
   breadcrumbJsonLd(
     [
       { name: 'Ana sayfa', path: '/' },
@@ -45,20 +43,11 @@ const jsonLd = [
     <div class="area-text">
       <h2 id="area-title" class="section-title">Hizmet bölgemiz</h2>
       <p>
-        İzmir'in tüm ilçelerine 7/24 geliyoruz. Koyu kırmızı ilçelerin kendi sayfası var.
+        İzmir'in 30 ilçesinin hepsine 7/24 geliyoruz: haritadaki her ilçe hizmet bölgemiz.
       </p>
-      <ul class="area-links">
-        {
-          live.map((i) => (
-            <li>
-              <a href={withBase(ilcePath(i))}>{i.name} çekici</a>
-            </li>
-          ))
-        }
-      </ul>
     </div>
     <div class="area-map">
-      <IzmirMap highlight={live.map((i) => i.slug)} />
+      <IzmirMap />
     </div>
   </section>
 </BaseLayout>
@@ -102,26 +91,7 @@ const jsonLd = [
     line-height: 1.5;
   }
 
-  .area-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-    margin: 12px 0 0;
-    padding: 0;
-    list-style: none;
-  }
 
-  .area-links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--red);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
 
   @media (min-width: 768px) {
     .page-head {

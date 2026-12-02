@@ -20,12 +20,12 @@ test('Instagram button shows the handle', async ({ page }) => {
   await expect(page.locator('a.insta-button').first()).toContainText('@dadakyolyardim');
 });
 
-test('İzmir map serves all 30 districts and marks the ones with pages', async ({ page }) => {
+test('İzmir map serves all 30 districts', async ({ page }) => {
   await page.goto('/iletisim/');
   const map = page.locator('svg[data-izmir-map]');
   await expect(map.locator('path[data-ilce]')).toHaveCount(30);
   await expect(map.locator('path[data-ilce][data-served]')).toHaveCount(30);
-  await expect(map.locator('path[data-ilce][data-live]')).toHaveCount(2);
+  await expect(map.locator('path[data-ilce][data-live]')).toHaveCount(0);
   await expect(map.locator('path[data-ilce="bornova"] > title')).toHaveCount(1);
   await expect(page.getByRole('link', { name: '© OpenStreetMap katkıda bulunanlar' })).toHaveAttribute('href', 'https://www.openstreetmap.org/copyright');
 });

@@ -26,7 +26,7 @@ Data files (`src/data/`):
 
 - `business.ts`: phone, WhatsApp, Instagram, the single map location (no street addresses).
 - `services.ts`: the six services.
-- `ilceler.ts`: districts, each with `status` 'live' or 'draft'. Only live districts get pages and sitemap entries.
+- `ilceler.ts`: districts, each with `status` 'live' or 'draft'. Only live districts get pages and sitemap entries. Owner's decision (2026-12-02): one location (Bornova) for all of İzmir, so every district is 'draft' and `/izmir/` is the İzmir-wide page; do not turn district pages back on without the owner.
 - `jobs.ts`: photos of completed jobs; `home-faq.ts`: home page FAQ.
 
 Publishing a district: the owner checks the draft against `docs/ilce-kontrol-listesi.md`, then set its `status` to 'live' in `ilceler.ts`.
