@@ -36,6 +36,7 @@ Contact is by phone call or WhatsApp (including sharing a live location). Visito
 - Domain: not bought yet.
 - Vehicles carried: cars, light commercial vehicles, dolmuş/minibüs and motorcycles (motorcycles confirmed by the user, 2026-11-23).
 - Price wording: the user asked for "uygun fiyat" wording (2026-11-23). Amounts are not published and no "en ucuz" claim is made.
+- Payment: credit cards are accepted (owner, 2026-12-03); the site shows "Kredi kartı geçerlidir" prominently.
 - Open: price amounts, years in business, customer reviews, Google Business Profile. Do not invent any of them.
 
 ## Brand Commitments

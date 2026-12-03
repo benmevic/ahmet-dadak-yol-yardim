@@ -6,6 +6,7 @@ import Phone from './icons/Phone.astro';
 import WhatsApp from './icons/WhatsApp.astro';
 import MapPin from './icons/MapPin.astro';
 import Instagram from './icons/Instagram.astro';
+import CardBadge from './CardBadge.astro';
 
 const year = new Date().getFullYear();
 
@@ -21,6 +22,7 @@ const links = [
     <div class="footer-lead">
       <p class="footer-name" translate="no">{business.name}</p>
       <p class="footer-note">İzmir'in her ilçesinde {business.hours} çekici ve yol yardım.</p>
+      <div class="footer-card"><CardBadge size="md" /></div>
     </div>
 
     <div class="footer-col">
@@ -97,6 +99,10 @@ const links = [
     font: 700 1.375rem/1 var(--font-display);
     text-transform: uppercase;
     letter-spacing: 0.01em;
+  }
+
+  .footer-card {
+    margin-top: 14px;
   }
 
   .footer-note {

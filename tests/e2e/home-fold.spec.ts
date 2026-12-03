@@ -124,3 +124,12 @@ for (const path of [
     expect(await inView('a[href^="https://wa.me/"]')).toBe(true);
   });
 }
+
+test('"Kredi kartı geçerlidir" is on the first screen of a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  const badge = page.locator('.hero .card-badge');
+  await expect(badge).toHaveText(/Kredi kartı geçerlidir/);
+  const box = await badge.boundingBox();
+  expect(box!.y + box!.height).toBeLessThanOrEqual(667);
+});

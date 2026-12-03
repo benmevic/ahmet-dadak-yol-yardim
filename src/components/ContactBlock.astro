@@ -4,6 +4,7 @@ import PlateCall from './PlateCall.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 import InstagramButton from './InstagramButton.astro';
 import MapPin from './icons/MapPin.astro';
+import CardBadge from './CardBadge.astro';
 ---
 <section id="iletisim" class="contact" aria-labelledby="contact-title">
   <div class="wrap contact-inner">
@@ -14,6 +15,7 @@ import MapPin from './icons/MapPin.astro';
         <WhatsAppButton block />
         <InstagramButton block />
       </div>
+      <div class="contact-card"><CardBadge size="md" /></div>
     </div>
     <div class="contact-location">
       <h3>Konumumuz: Bornova, İzmir</h3>
@@ -36,6 +38,10 @@ import MapPin from './icons/MapPin.astro';
   .contact-inner {
     display: grid;
     gap: 28px;
+  }
+
+  .contact-card {
+    margin-top: 16px;
   }
 
   .contact-buttons {

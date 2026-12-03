@@ -30,6 +30,7 @@ export function localBusinessJsonLd(
     description:
       "İzmir'in her ilçesinde 7/24 oto çekici, oto kurtarma ve yol yardım: arıza ve kaza kurtarma, akü takviyesi, lastik ve yakıt desteği, alkollü sürücünün aracını eve taşıma.",
     telephone: b.phoneE164,
+    paymentAccepted: 'Kredi kartı',
     sameAs: [b.instagramUrl],
     ...(siteUrl ? { url: siteUrl.toString() } : {}),
     ...(siteUrl && logoUrl ? { logo: logoUrl, image: logoUrl } : {}),

@@ -10,6 +10,7 @@ import JobStrip from '../components/JobStrip.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Faq from '../components/Faq.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import CardBadge from '../components/CardBadge.astro';
 import { homeFaq } from '../data/home-faq';
 import { priceFaq } from '../data/common-faq';
 import heroTruck from '../assets/cekici-yan-profil.jpg';
@@ -58,6 +59,7 @@ const jsonLd = [
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
+      <CardBadge />
       <h1 id="hero-title">
         Yolda mı kaldınız? <em class="hero-where">Bulunduğunuz yere</em>{' '}<span class="hero-go">geliyoruz.</span>
       </h1>
@@ -571,6 +573,10 @@ const jsonLd = [
 
 
 
+
+  .hero-copy :global(.card-badge) {
+    margin-bottom: 14px;
+  }
 
   h1 {
     margin: 0;
